@@ -1,0 +1,19 @@
+{
+  "name": "pbundle-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bundle prompt templates and their partials into one resolved file or a JSONL stream.",
+  "author": "Sander Kramer",
+  "license": "MIT",
+  "bin": {
+    "pbundle": "src/cli.ts"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types src/cli.ts --help",
+    "test": "node --experimental-strip-types --test tests/"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
