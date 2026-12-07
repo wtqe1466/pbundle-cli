@@ -57,6 +57,14 @@ test("missing partials exit with code 1", (t) => {
   assert.match(result.err, /missing_partial/);
 });
 
+test("depth limit failures exit with code 1", (t) => {
+  const root = fixture();
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const result = capture(["main.md", "--partials", root, "--max-depth", "1"]);
+  assert.equal(result.code, 1);
+  assert.match(result.err, /max_depth/);
+});
+
 test("unknown flags exit with code 2", () => {
   const result = capture(["--nope"]);
   assert.equal(result.code, 2);
