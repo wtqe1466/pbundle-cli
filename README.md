@@ -82,6 +82,12 @@ Tests use `node:test` and `node:assert`; there is no build step and no
 dependency to install. Node 22 or newer is required because the sources run
 through `--experimental-strip-types`.
 
+## Troubleshooting
+
+`missing_partial` means the include name does not resolve inside `--partials`.
+`cycle` prints the include chain that loops back on itself. `max_depth` names
+the partial that sat past `--max-depth`. All three exit with code `1`.
+
 ## Limitations
 
 Partials are plain text, so there is no variable substitution. Cycles are
